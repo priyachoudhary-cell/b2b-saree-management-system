@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Net Banking</title>
+  <style>
+    body { font-family: Arial; background: #fdf6f0; padding: 30px; }
+    .box { max-width: 400px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    select, input, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #27ae60; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Pay with Net Banking</h2>
+    <select>
+      <option>Select Bank</option>
+      <option>State Bank of India</option>
+      <option>HDFC Bank</option>
+      <option>ICICI Bank</option>
+      <option>Axis Bank</option>
+    </select>
+    <input type="text" placeholder="User ID" />
+    <input type="password" placeholder="Password" />
+    <button onclick="alert('Payment Successful!')">Login & Pay</button>
+  </div>
+  <div style="text-align:center; margin-top:20px;">
+  <button onclick="window.location.href='home.html'" style="padding:10px 20px; background:#8e44ad; color:white; border:none; border-radius:5px; cursor:pointer;">
+    Go to Home Page
+  </button>
+</div>
+<div id="finalTotal" style="text-align:center; font-weight:bold; margin-bottom:20px;"></div>
+<script>
+  const total = new URLSearchParams(window.location.search).get("total");
+  if (total) {
+    document.getElementById("finalTotal").innerText = `Pay ₹${total}`;
+  }
+</script>
+</body>
+</html>

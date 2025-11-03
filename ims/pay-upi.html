@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>UPI Payment</title>
+  <style>
+    body { font-family: Arial; background: #fdf6f0; padding: 30px; text-align: center; }
+    .box { max-width: 400px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    img { width: 200px; margin: 20px 0; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+    button { width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Pay with UPI</h2>
+    <p>Scan the QR code or enter your UPI ID</p>
+    <img src="upi-qr-placeholder.png" alt="UPI QR Code" />
+    <input type="text" placeholder="Enter UPI ID (e.g. priya@upi)" />
+    <button onclick="alert('Payment Request Sent!')">Request Payment</button>
+  </div>
+  <div style="text-align:center; margin-top:20px;">
+  <button onclick="window.location.href='home.html'" style="padding:10px 20px; background:#8e44ad; color:white; border:none; border-radius:5px; cursor:pointer;">
+    Go to Home Page
+  </button>
+</div>
+<div id="finalTotal" style="text-align:center; font-weight:bold; margin-bottom:20px;"></div>
+<script>
+  const total = new URLSearchParams(window.location.search).get("total");
+  if (total) {
+    document.getElementById("finalTotal").innerText = `Pay ₹${total}`;
+  }
+</script>
+</body>
+</html>

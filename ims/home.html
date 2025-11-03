@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home | B2B Saree</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fdf6f0;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background: #8e44ad;
+      color: white;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .nav-links a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: block;
+      }
+    }
+
+    /* Hamburger Icon */
+    .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .hamburger:hover {
+      transform: scale(1.2);
+    }
+
+    /* Slide Panel */
+    .side-panel {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 75%;
+      max-width: 300px;
+      height: 100%;
+      background: white;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+      padding: 30px 20px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+
+    .side-panel.open {
+      left: 0;
+    }
+
+    .side-panel h2 {
+      margin-top: 0;
+      color: #8e44ad;
+      font-size: 1.2em;
+    }
+
+    .side-panel a {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1em;
+    }
+
+    .side-panel a span {
+      margin-right: 10px;
+      font-size: 1.2em;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      display: none;
+      z-index: 999;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px;
+      text-align: center;
+      font-size: 2em;
+      background: #e8d3f8;
+    }
+
+    .section {
+      padding: 40px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .side-panel {
+        width: 25%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="togglePanel()"></div>
+
+  <!-- Slide Panel -->
+  <div class="side-panel" id="sidePanel">
+    <h2>Quick Access</h2>
+    <a href="https://faq.whatsapp.com" target="_blank"><span>❓</span>Help</a>
+    <a href="https://chat.whatsapp.com/create" target="_blank"><span>👥</span>Create WhatsApp Group</a>
+    <a href="https://yourwebsite.com/contact" target="_blank"><span>📞</span>Contact</a>
+  </div>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <div class="hamburger" onclick="togglePanel()">☰</div>
+    <h1>B2B Saree Marketplace</h1>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+    <a href="buyer-admin.html">login</a>
+      <a href="payment-options.html">Payment</a>
+      <a href="bulk-order.html">Bulk Order</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">Elegant Sarees for Every Occasion</div>
+
+  <!-- Welcome Section -->
+  <div class="section">
+    <h2>Welcome to B2B Saree Marketplace</h2>
+    <p>Explore premium sarees and place bulk orders with ease.</p>
+  </div>
+
+  <script>
+    function togglePanel() {
+      const panel = document.getElementById("sidePanel");
+      const overlay = document.getElementById("overlay");
+      panel.classList.toggle("open");
+      overlay.classList.toggle("show");
+    }
+  </script>
+
+</body>
+</html>

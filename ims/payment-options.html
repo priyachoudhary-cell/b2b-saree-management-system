@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Payment Method</title>
+  <style>
+    body { font-family: Arial; background: #fdf6f0; margin: 0; padding: 0; }
+    nav { background: #8e44ad; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    h2 { text-align: center; margin: 30px 0 10px; }
+    .payment-box { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2);}
+    .method { margin: 15px 0; padding: 15px; border: 2px solid #ccc; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    .method:hover { border-color: #8e44ad; background: #f3eafc; }
+    .method input { margin-right: 10px; }
+    .pay-btn { margin-top: 20px; width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 5px; font-size: 1em; cursor: pointer; }
+    .pay-btn:hover { background: #219150; }
+    .instructions { margin-top: 30px; background: #fff8e1; padding: 20px; border-radius: 8px; font-size: 0.95em; display: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="buyer-admin.html">login</a>
+    <a href="payment-options.html">Payment</a>
+    <a href="bulk-order.html">Bulk Order</a>
+  </nav>
+
+  <h2>Select Your Payment Method</h2>
+  <div class="payment-box">
+    <div id="orderTotal" style="font-weight:bold; margin-bottom:20px;"></div>
+    <form onsubmit="return showInstructions()">
+      <label class="method">
+        <input type="radio" name="payment" value="card" required />
+        💳 Credit / Debit Card
+      </label>
+      <label class="method">
+        <input type="radio" name="payment" value="upi" />
+        📱 UPI (Google Pay, PhonePe, Paytm)
+      </label>
+      <label class="method">
+        <input type="radio" name="payment" value="netbanking" />
+        🏦 Net Banking
+      </label>
+      <button class="pay-btn" type="submit">Show How to Pay</button>
+    </form>
+
+    <div class="instructions" id="how-to-pay"></div>
+  </div>
+
+  <script>
+    function showInstructions() {
+      const method = document.querySelector('input[name="payment"]:checked').value;
+      const box = document.getElementById("how-to-pay");
+      box.style.display = "block";
+
+      if (method === "card") {
+        box.innerHTML = `
+          <h3>How to Pay with Card</h3>
+          <ul>
+            <li>Enter your 16-digit card number</li>
+            <li>Enter expiry date and CVV</li>
+            <li>Click "Pay Now" and complete OTP verification</li>
+          </ul>
+        `;
+      } else if (method === "upi") {
+        box.innerHTML = `
+          <h3>How to Pay with UPI</h3>
+          <ul>
+            <li>Enter your UPI ID (e.g., priya@upi)</li>
+            <li>Click "Request Payment"</li>
+            <li>Approve the payment in your UPI app</li>
+          </ul>
+        `;
+      } else if (method === "netbanking") {
+        box.innerHTML = `
+          <h3>How to Pay with Net Banking</h3>
+          <ul>
+            <li>Select your bank from the list</li>
+            <li>Login using your net banking credentials</li>
+            <li>Confirm the payment and return to site</li>
+          </ul>
+        `;
+      }
+
+      return false;
+    }
+  </script>
+  <button class="pay-btn" onclick="goToPayment()">Continue to Payment</button>
+  <script>
+  let selectedMethod = "";
+
+  function showInstructions() {
+    selectedMethod = document.querySelector('input[name="payment"]:checked').value;
+    const box = document.getElementById("how-to-pay");
+    box.style.display = "block";
+
+    if (selectedMethod === "card") {
+      box.innerHTML = `<h3>How to Pay with Card</h3><ul><li>Enter card number</li><li>Enter expiry and CVV</li><li>Complete OTP</li></ul>`;
+    } else if (selectedMethod === "upi") {
+      box.innerHTML = `<h3>How to Pay with UPI</h3><ul><li>Scan QR or enter UPI ID</li><li>Approve in app</li></ul>`;
+    } else if (selectedMethod === "netbanking") {
+      box.innerHTML = `<h3>How to Pay with Net Banking</h3><ul><li>Select bank</li><li>Login and confirm</li></ul>`;
+    }
+
+    return false;
+  }
+
+  function goToPayment() {
+    if (selectedMethod === "card") {
+      window.location.href = "pay-card.html";
+    } else if (selectedMethod === "upi") {
+      window.location.href = "pay-upi.html";
+    } else if (selectedMethod === "netbanking") {
+      window.location.href = "pay-netbanking.html";
+    } else {
+      alert("Please select a payment method first.");
+    }
+  }
+</script>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const total = urlParams.get("total");
+  if (total) {
+    document.getElementById("orderTotal").innerText = `Total Amount: ₹${total}`;
+  }
+</script>
+</body>
+</html>

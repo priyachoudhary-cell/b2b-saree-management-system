@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bulk Order Request</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #fdf6f0;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background: #8e44ad;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .form-box {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #219150;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="buyer-login.html">Buyer Login</a>
+    <a href="admin-login.html">Admin Login</a>
+    <a href="payment-options.html">Payment</a>
+    <a href="bulk-order.html">Bulk Order</a>
+  </nav>
+
+  <div class="form-box">
+    <h2>Bulk Order Request</h2>
+    <form onsubmit="return submitBulkOrder()">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <select id="sareeType" required>
+        <option value="">Select Saree Type</option>
+        <option value="Banarasi">Banarasi</option>
+        <option value="Kanjivaram">Kanjivaram</option>
+        <option value="Cotton Printed">Cotton Printed</option>
+        <option value="Georgette">Georgette</option>
+      </select>
+      <input type="number" id="quantity" placeholder="Quantity (e.g. 100)" required />
+      <textarea id="notes" placeholder="Any specific requirements or delivery instructions..." rows="4"></textarea>
+      <button type="submit">Submit Bulk Order</button>
+    </form>
+  </div>
+
+  <script>
+    function submitBulkOrder() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const sareeType = document.getElementById("sareeType").value;
+      const quantity = document.getElementById("quantity").value;
+      const notes = document.getElementById("notes").value;
+
+      alert(`Thank you, ${name}! Your bulk order for ${quantity} ${sareeType} sarees has been submitted.`);
+
+      // You can send this data to backend or email handler here
+      window.location.href = "index.html";
+      return false;
+    }
+  </script>
+  <script>
+  function submitBulkOrder() {
+    const name = document.getElementById("name").value;
+    const sareeType = document.getElementById("sareeType").value;
+    const quantity = parseInt(document.getElementById("quantity").value);
+
+    const pricePerUnit = {
+      "Banarasi": 1200,
+      "Kanjivaram": 2500,
+      "Cotton Printed": 800,
+      "Georgette": 1000
+    };
+
+    const total = pricePerUnit[sareeType] * quantity;
+
+    alert(`Thank you, ${name}! Your bulk order for ${quantity} ${sareeType} sarees has been submitted.`);
+
+    // Redirect to payment page with total
+    window.location.href = `payment-options.html?total=${total}`;
+    return false;
+  }
+</script>
+</body>
+</html>

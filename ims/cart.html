@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cart Summary</title>
+  <style>
+    body { font-family: Arial; background: #fdf6f0; margin: 0; padding: 0; }
+    nav { background: #8e44ad; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    h2 { text-align: center; margin: 30px 0 10px; }
+    .cart-box { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { border: 1px solid #ccc; padding: 12px; text-align: center; }
+    .total { text-align: right; font-size: 1.2em; margin-top: 10px; }
+    .pay-btn { width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 5px; font-size: 1em; cursor: pointer; }
+    .pay-btn:hover { background: #219150; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="buyer-admin.html">login</a>
+    <a href="payment-options.html">Payment</a>
+        <a href="bulk-order.html">Bulk Order</a>
+  </nav>
+
+  <h2>Your Cart</h2>
+  <div class="cart-box">
+    <table>
+      <tr><th>Saree</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+      <tr><td>Banarasi Silk</td><td>2</td><td>₹1200</td><td>₹2400</td></tr>
+      <tr><td>Kanjivaram</td><td>1</td><td>₹2500</td><td>₹2500</td></tr>
+    </table>
+    <div class="total">Grand Total: ₹4900</div>
+    <button class="pay-btn" onclick="window.location.href='payment-options.html'">Proceed to Payment</button>
+  </div>
+</body>
+</html>
